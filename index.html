@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>選別条件の検証ツール ― 外国人との共生を考える</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#1b2130;--mut:#5a6275;--card:#fff;--line:#cfd4df;--nat:#3a3f94;--natf:#e4e6f8;--pass:#0e8a7d;--a1:#0f766e;--a2:#b45309;--hl:#eef0f6}
+@media(prefers-color-scheme:dark){:root{--bg:#12151d;--ink:#e8eaf0;--mut:#a3aabb;--card:#1b2030;--line:#3a4157;--nat:#a3a8ff;--natf:#262b4d;--pass:#2dd4bf;--a1:#2dd4bf;--a2:#fbbf24;--hl:#242a3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.45rem;line-height:1.4;margin:0 0 6px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:700;padding:0;margin-bottom:4px}
+label{display:block;padding:2px 0}
+select,button{font:inherit;color:inherit}
+select{padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:6px;width:100%;max-width:280px}
+.sub{margin:4px 0 0 1.6em}
+.sub label{display:inline-block;margin-right:12px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+button{background:var(--hl);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--nat)}
+:focus-visible{outline:3px solid var(--nat);outline-offset:2px}
+.sl{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;padding:0}
+.sl input{width:100%;accent-color:var(--pass)}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:inherit}
+.out{fill:var(--hl);stroke:var(--ink);stroke-width:3}
+.reg{fill:var(--natf);stroke:var(--nat);stroke-width:2.5}
+.band{stroke-width:2;stroke-dasharray:9 5;fill-opacity:.22}
+.band.attr{fill:var(--a1);stroke:var(--a1)}.band.soc{fill:var(--a2);stroke:var(--a2)}
+.tr{fill:var(--card);stroke:var(--line)}.ps{fill:var(--pass)}.na{fill:url(#h);stroke:var(--line)}
+.cap{font-size:.92rem;color:var(--mut);margin:0 0 6px}
+.key{font-size:.88rem;color:var(--mut);margin:8px 0 0}
+dl{margin:10px 0 0}dt{font-weight:700;margin-top:8px}dd{margin:0}
+.pt{font-size:1.15rem;margin:0 0 4px;color:var(--nat)}
+ul{margin:6px 0 0;padding-left:1.3em}
+.note{font-size:.85rem;color:var(--mut)}
+</style></head><body><main>
+<h1>選別の「条件」を検証する</h1>
+<p class="lead">外国人との共生をめぐる議論を、「国籍による区別」と「条件による選別」に分けて考える道具です。結論は示しません。どの型に当たるか、次に何を確かめるべきかを示します。</p>
+
+<section aria-labelledby="s1"><h2 id="s1">1. 選別のしかたを決める</h2>
+<div class="pre" role="group" aria-label="例">
+<button data-p="0">例1 全員に同じ基準</button><button data-p="1">例2 外国人のみに課す</button><button data-p="2">例3 基準は同じだが結果に偏り</button><button data-p="3">例4 国籍の傾向で判断</button></div>
+<form id="f">
+<fieldset><legend>どの軸で選別しますか(横の帯)</legend><select id="ax" aria-label="軸"></select></fieldset>
+<fieldset><legend>誰に適用しますか(縦の領域)</legend>
+<label><input type="radio" name="tg" value="all"> 全員(日本国民を含む)</label>
+<label><input type="radio" name="tg" value="foreign"> 外国人のみ</label>
+<label><input type="radio" name="tg" value="specific"> 特定の国籍のみ</label>
+<div class="sub" id="sp"></div></fieldset>
+<fieldset><legend>何を根拠に判断しますか</legend>
+<label><input type="radio" name="bs" value="person"> 個人の事実(本人の収入・前科の有無など)</label>
+<label><input type="radio" name="bs" value="group"> 国籍別の統計(その国籍の集団の傾向から個人を推定)</label></fieldset>
+<fieldset><legend>条件を満たす人の割合(仮の数値です。実データではありません)</legend><div id="sl"></div></fieldset>
+</form></section>
+
+<section aria-labelledby="s2"><h2 id="s2">2. 図で見る</h2>
+<p class="cap" id="cap"></p>
+<svg id="svg" viewBox="0 0 644 350" role="img" aria-label="国籍ごとの領域と、それを横断する条件の帯"></svg>
+<p class="key">青紫の実線=国籍(縦の領域)/破線の帯=条件の軸(全国籍を横断)/緑=条件を満たす割合/斜線=選別の対象外</p></section>
+
+<section aria-labelledby="s3" aria-live="polite"><h2 id="s3">3. 判定の分岐</h2><div id="res"></div></section>
+<p class="note">思考を整理するための道具で、法的な判断ではありません。「0.8未満」は偏りを検討するきっかけとする目安で、法的な基準ではありません。</p>
+</main>
+<script>
+const R=["A国籍","B国籍","C国籍","その他","無国籍","日本国民"];
+const AX=[["性別","attr"],["出生地","attr"],["血統","attr"],["年齢","soc"],["職業","soc"],["収入","soc"],["社会的身分","soc"],["犯罪歴","soc"]];
+const PRE=[
+{ax:5,tg:"all",bs:"person",sp:[0,0,0,0,0],r:[60,60,60,60,60,60]},
+{ax:5,tg:"foreign",bs:"person",sp:[0,0,0,0,0],r:[60,60,60,60,60,60]},
+{ax:5,tg:"all",bs:"person",sp:[0,0,0,0,0],r:[72,38,65,60,34,74]},
+{ax:7,tg:"specific",bs:"group",sp:[0,1,0,0,0],r:[60,25,60,60,60,60]}];
+let S=JSON.parse(JSON.stringify(PRE[0]));
+const $=id=>document.getElementById(id),f=$("f");
+$("ax").innerHTML=AX.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join("");
+$("sp").innerHTML=R.slice(0,5).map((n,i)=>`<label><input type="checkbox" data-i="${i}"> ${n}</label>`).join("");
+$("sl").innerHTML=R.map((n,i)=>`<label class="sl">${n}<input type="range" min="0" max="100" data-r="${i}"><output></output></label>`).join("");
+const tgd=i=>S.tg==="all"||(i<5&&(S.tg==="foreign"||S.sp[i]));
+function sync(){
+ $("ax").value=S.ax;
+ f.tg.value=S.tg;f.bs.value=S.bs;
+ $("sp").hidden=S.tg!=="specific";
+ $("sp").querySelectorAll("input").forEach(e=>e.checked=!!S.sp[e.dataset.i]);
+ f.querySelectorAll("[data-r]").forEach(e=>{e.value=S.r[e.dataset.r];e.nextElementSibling.textContent=e.value+"%"});
+ draw();judge();
+}
+function draw(){
+ const x=i=>i<5?16+i*100:546;
+ let s='<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/></pattern></defs>';
+ s+='<rect class="out" x="6" y="34" width="520" height="308" rx="16" fill-opacity=".6"/><text x="16" y="26" font-size="16" font-weight="700">外国人</text>';
+ R.forEach((n,i)=>{s+=`<g opacity="${tgd(i)?1:.5}"><rect class="reg" x="${x(i)}" y="46" width="90" height="286" rx="28"/><text x="${x(i)+45}" y="76" text-anchor="middle" font-size="14" font-weight="700">${n}</text><text x="${x(i)+45}" y="322" text-anchor="middle" font-size="12">${tgd(i)?"対象":"対象外"}</text></g>`});
+ s+=`<rect class="band ${AX[S.ax][1]}" x="8" y="152" width="630" height="82" rx="10"/><text x="14" y="146" font-size="13">${AX[S.ax][0]}</text>`;
+ R.forEach((n,i)=>{const cx=x(i)+6;
+  if(tgd(i))s+=`<rect class="tr" x="${cx}" y="166" width="78" height="38" rx="6"/><rect class="ps" x="${cx}" y="166" width="${78*S.r[i]/100}" height="38" rx="6"/><text x="${cx+39}" y="224" text-anchor="middle" font-size="13">${S.r[i]}%</text>`;
+  else s+=`<rect class="na" x="${cx}" y="166" width="78" height="38" rx="6" style="color:var(--ink)"/><text x="${cx+39}" y="224" text-anchor="middle" font-size="12">対象外</text>`});
+ $("svg").innerHTML=s;
+ $("cap").textContent=`横の帯=「${AX[S.ax][0]}」(全国籍を貫く軸)/縦の領域=国籍。日本国民は「外国人」の外側に置いています。`;
+}
+const P={
+pure:["条件による選別(国籍に依存しない型)","条件の定義に国籍が入らず、通過率の偏りも小さい型です。選別が国籍と切り離されている状態に最も近い図です。",["条件そのものの目的は何か","目的に対して必要で、過大でない基準か"]],
+indirect:["形式は中立だが、結果に偏りが出る型(間接差別の検証対象)","条件の定義に国籍はないのに、通過率が国籍間で大きく偏っています。「中立な条件」と呼べるかは、偏りの原因と条件の必要性の検証にかかります。",["偏りは条件の性質から必然的に生じるのか、運用の問題か","同じ目的を達成できる、偏りの小さい別の基準はないか"]],
+foreign:["外国人にのみ課す型(内外の区別)","条件の定義が「外国人であること」を含みます。内外の区別は在留管理など制度上広く行われており、論点は、その区別の目的と程度が正当かどうかです。",["区別の目的は何か","日本国民との取扱いの差は、目的に釣り合っているか","外国人の内部で特定の国籍に偏って重くなっていないか"]],
+spec:["特定の国籍にのみ課す型(国籍による区別)","条件の定義が特定の国籍を指しています。外国人一般を区別する場合と違い、国籍間の取扱いの差そのものが問われます。",["その国籍だけを対象にする理由は何か","個人の事実で判断できないのか"]],
+proxy:["国籍を代理変数にする型(集団の傾向から個人を推定)","根拠が個人の事実ではなく、国籍別の統計になっています。集団の平均が高くても、個々の人は分布の中のどこにでもいます。集団の傾向から個人へ推論する点が最大の論点です。",["個人の事実を直接確認する方法はないか","推定が外れた人に、どれだけの不利益が及ぶか"]]};
+function judge(){
+ const t=R.map((_,i)=>i).filter(tgd),v=t.map(i=>S.r[i]);
+ const mx=Math.max(...v),mn=Math.min(...v),ratio=t.length>1&&mx>0?mn/mx:null,big=ratio!==null&&ratio<.8;
+ const k=S.bs==="group"?"proxy":S.tg==="specific"?"spec":S.tg==="foreign"?"foreign":big?"indirect":"pure";
+ const p=P[k];
+ const q1=S.tg==="all"?"いいえ。全員に同じ条件を適用します。":S.tg==="foreign"?"はい。「外国人であること」が適用の前提です。":t.length?"はい。特定の国籍("+t.map(i=>R[i]).join("・")+")だけが対象です。":"対象の国籍を選んでください。";
+ const q3=ratio===null?"比べる対象が2つ未満のため、算出できません。":`通過率の最小÷最大=${ratio.toFixed(2)}。${big?"偏りが大きい(目安0.8未満)":"偏りは小さい(目安0.8以上)"}`;
+ $("res").innerHTML=`<h3 class="pt">${p[0]}</h3><p style="margin:0">${p[1]}</p><dl>
+<dt>Q1 条件の定義は国籍を参照するか</dt><dd>${q1}</dd>
+<dt>Q2 判断の根拠は何か</dt><dd>${S.bs==="group"?"国籍別の統計から個人を推定しています。":"個人の事実に基づきます。"}</dd>
+<dt>Q3 通過率は国籍間で偏るか</dt><dd>${q3}</dd>
+<dt>Q4 目的・必要性・釣り合いは妥当か</dt><dd>この道具は判定しません。読む人が考える点です。</dd></dl>
+<p style="margin:10px 0 0;font-weight:700">この型で次に確かめること</p><ul>${p[2].map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+f.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="ax")S.ax=+t.value;
+ else if(t.name==="tg")S.tg=t.value;
+ else if(t.name==="bs")S.bs=t.value;
+ else if(t.dataset.i!==undefined)S.sp[t.dataset.i]=t.checked?1:0;
+ else if(t.dataset.r!==undefined)S.r[t.dataset.r]=+t.value;
+ sync();
+});
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{S=JSON.parse(JSON.stringify(PRE[b.dataset.p]));sync()}));
+sync();
+</script></body></html>
