@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 710" width="100%" role="img" aria-labelledby="t d" xml:lang="ja" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
   <title id="t">責任の転位と責任の拡張の対称図</title>
-  <desc id="d">馬喰町駅の事件で、加害者個人にあるべき責任が、前回は事業者へ移り(転位)、今回は属性集団・受益事業者・受け入れ政策へ広がる(拡張)構造を、左右対称に示した図。</desc>
+  <desc id="d">馬喰町駅の事件で加害者個人にあるべき責任が、左記は「事業者」へ移り、右記は「属性集団・受益事業者・受け入れ政策」へ広がっている。</desc>
   <defs>
     <marker id="aL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2d5f7c"/></marker>
     <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9a3b3b"/></marker>
@@ -23,10 +23,10 @@
 
   <!-- 見出し -->
   <rect x="40" y="227" width="360" height="52" rx="4" fill="#2d5f7c"/>
-  <text x="220" y="249" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">責任の転位(前回)</text>
+  <text x="220" y="249" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">責任の転位(JR)</text>
   <text x="220" y="268" text-anchor="middle" font-size="13" fill="#fff">加害主体の不可視化を伴う</text>
   <rect x="500" y="227" width="360" height="52" rx="4" fill="#9a3b3b"/>
-  <text x="680" y="249" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">責任の拡張(今回)</text>
+  <text x="680" y="249" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">責任の拡張(デモ)</text>
   <text x="680" y="268" text-anchor="middle" font-size="13" fill="#fff">加害者の属性の前景化を伴う</text>
 
   <!-- 行1:加害者の扱い -->
